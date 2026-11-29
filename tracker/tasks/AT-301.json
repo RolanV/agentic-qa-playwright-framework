@@ -2,7 +2,15 @@
   "id": "AT-301",
   "testId": "SD-T-301",
   "summary": "Automate SD-T-301",
-  "status": "TO DO",
+  "status": "IN PROGRESS",
   "comments": [],
-  "history": []
+  "history": [
+    {
+      "at": "2026-11-29T17:15:41.001Z",
+      "by": "rolan",
+      "from": "TO DO",
+      "to": "IN PROGRESS",
+      "note": "Automation started"
+    }
+  ]
 }
