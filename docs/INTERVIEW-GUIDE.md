@@ -8,18 +8,25 @@
 > and **humans approving every write**, enforced by fail-closed hooks that have their own unit tests."
 
 ## 10-minute live demo script
+
+**Prepare the day before:** every test in the tracker is already automated, so a live demo needs a fresh one.
+Create a small practice story (README, "Practise from scratch"), publish one test for it and sign it off, so a `Manual`
+test is waiting. Below it is called `SD-T-5xx`; use its real ID.
+
 | Min | Show | Say |
 |---|---|---|
 | 0–1 | `docs/HOW-IT-WORKS.md` diagram | "Four layers: framework, deterministic scripts, AI agents, guardrails." |
 | 1–2 | `npm test` → report, expand steps | "Plain Playwright: POM, fixtures, storageState, factories. Steps map 1:1 to the tracker test." |
-| 2–3 | `npm run tracker -- list` | "Mock Jira/Xray. SD-T-301 is signed off but not automated, so let's automate it." |
+| 2–3 | `npm run tracker -- list` | "Mock Jira/Xray. 23 tests are automated; `SD-T-5xx` is signed off but not automated, so let's automate it." |
 | 3–4 | `.claude/agents/test-automation-engineer.md` | "An agent = model + instructions + tools + skills + guardrails. Opus here; Haiku for triage." |
-| 4–8 | `/automate-test SD-T-301` | Narrate the approval prompts, the red scaffold, reuse of CheckoutPage, run → heal → green ×3. |
-| 8–9 | Ask Claude to "sign off SD-T-301" → denied | "Fail-closed hook. Sign-offs and merges are human-only. The hook has unit tests." |
+| 4–8 | `/automate-test SD-T-5xx` | Narrate the approval prompts, the red scaffold, reuse of existing page objects, run → heal → green ×3. |
+| 8–9 | Ask Claude to "edit `tracker/tests/SD-T-5xx.json` and set the status to Automation" → denied | "Fail-closed hook. Tracker changes go only through the validated CLI; sign-offs and merges are human-only. The hook has unit tests." |
 | 9–10 | `ci.yml` + `npm run validate` | "Fast gates first, sharded UI, merged report. `validate` proves every spec tag maps to a requirement." |
 
-**Backup plan** if the live site or network is down: show the pre-recorded `.claude/audit.log`, the
-promoted spec from a previous run on a branch, and the CI run on GitHub.
+**Backup plan** if the live site or network is down (or you did not prepare a practice test): show the audit trail of
+a real run instead. Open a merged pull request (for example #5 for checkout or #7 for the last sorting tests), then the
+fidelity reports in `artifacts/fidelity/` and the review in `artifacts/pr/` (the first checkout review returned
+`CHANGES REQUIRED` and was fixed), plus the CI run on GitHub.
 
 ## Likely questions and strong answers
 

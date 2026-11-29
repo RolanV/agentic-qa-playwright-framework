@@ -27,10 +27,36 @@ npm test                    # UI + API tests
 npm run check               # lint + typecheck + tracker validation + guard-hook tests
 npm run tracker -- list     # see the mock tracker
 ```
-Then open Claude Code **in this folder** (`claude`), check `/agents` and `/mcp`, and run:
+Then open Claude Code **in this folder** (`claude`) and check `/agents` and `/mcp`.
+
+Every test in the tracker is already automated, so to practise the workflow yourself, add a new story
+(see [Practise from scratch](#practise-from-scratch)) and run the steps on it.
+
+## Practise from scratch
+Stories are requirements and only a human may add them (agents are blocked from editing `tracker/`, by design).
+Create `tracker/stories/SD-105.md` (any feature of the demo app, for example the burger menu or product details) like this:
+
+```markdown
+---
+id: SD-105
+type: Story
+epic: SD-100
+title: Burger menu
+status: Ready for QA
+---
+# SD-105 · Burger menu
+
+As a shopper I want a menu so that I can navigate and log out.
+
+## Acceptance criteria
+- AC1: The menu opens and lists All Items, About, Logout and Reset App State.
+- AC2: Logout returns the user to the login page.
 ```
-/automate-test SD-T-301
-```
+
+Then follow the 8 steps: ask `test-plan-creator` for a plan, `test-case-creator` for drafts, run `/publish-tests`,
+review and sign off the tests yourself (`npm run tracker -- signoff …`), then `/automate-test <TEST-ID>` and the
+Review & PR and Close out steps. [docs/WALKTHROUGH.md](docs/WALKTHROUGH.md) shows every command and gate.
+Work on a branch: `main` is protected.
 
 ## Documentation
 | Doc | Read it for |
@@ -66,11 +92,17 @@ artifacts/      hand-off files between agents (plans, test cases, reviews, fidel
 (the model cannot start them on its own), because they change the tracker or git.
 
 ## Status
-- **Test suite:** 19 UI and API tests (13 UI, 6 API; plus one login setup step), all passing in CI together with lint, typecheck, tracker validation and 17 unit tests.
-- **Worked example:** story SD-104 (product sorting) went through the full workflow. Four of its seven tests
-  (SD-T-401, 402, 404, 405) are automated and merged. SD-T-403, 406 and 407 are reworked and waiting for sign-off.
-- **Still open for practice:** checkout (SD-103) is signed off but not automated (SD-T-301 to 303).
+- **Test suite:** 27 UI and API tests (21 UI, 6 API; plus one login setup step), all passing in CI together with lint, typecheck, tracker validation and 17 unit tests. Count them with `npx playwright test --list`.
+- **Tracker:** all 23 tracked tests are `Automation` and all 12 automation tasks are `DONE`.
+- **Worked examples:** two stories went through the full workflow: SD-104 (product sorting, 7 tests, including a re-review that
+  sent reworked tests back) and SD-103 (checkout, 3 tests, including a first review that returned `CHANGES REQUIRED`).
+  Seven pull requests were merged, each with green CI.
 - **Guardrails:** `main` is protected on GitHub (pull request and four passing checks required, no force pushes);
   agents cannot sign off or merge.
+- **Known follow-ups:** the promotion gate lints generated specs but does not yet run Prettier or the typecheck on them
+  (both tools skip the gitignored sandbox); SD-T-402 still keeps its own copy of the product-name list that
+  `src/data/catalogue.ts` now provides.
+- **Not in this repo:** a real Jira/Xray/Slack integration (the tracker is a file-based mock) and direct LLM API code
+  (the agents run in Claude Code).
 
 Based on the *QA Agentic Workflows* course design (Epic → plan → test cases → Xray → spec → PR).
