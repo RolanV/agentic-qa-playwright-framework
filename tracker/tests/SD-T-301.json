@@ -2,7 +2,7 @@
   "id": "SD-T-301",
   "story": "SD-103",
   "title": "[UI][Checkout] Standard user completes a purchase of two products",
-  "status": "Automation In Progress",
+  "status": "Automation",
   "priority": "Critical",
   "labels": [
     "ui",
@@ -35,7 +35,9 @@
     }
   ],
   "gherkin": "Given I am logged in with an empty cart\nWhen I buy \"Sauce Labs Backpack\" and \"Sauce Labs Bike Light\" with valid details\nThen I see \"Thank you for your order!\"\nAnd the cart is empty",
-  "automation": null,
+  "automation": {
+    "spec": "tests/ui/checkout-SD-T-301.spec.ts"
+  },
   "signoffs": [
     {
       "role": "Primary QA",
@@ -79,6 +81,13 @@
       "from": "Manual",
       "to": "Automation In Progress",
       "note": "Automation started"
+    },
+    {
+      "at": "2026-11-29T18:02:52.069Z",
+      "by": "rolan",
+      "from": "Automation In Progress",
+      "to": "Automation",
+      "note": "Spec promoted; PR open"
     }
   ]
 }

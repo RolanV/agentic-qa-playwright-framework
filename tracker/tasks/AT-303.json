@@ -2,8 +2,14 @@
   "id": "AT-303",
   "testId": "SD-T-303",
   "summary": "Automate SD-T-303",
-  "status": "IN PROGRESS",
-  "comments": [],
+  "status": "DONE",
+  "comments": [
+    {
+      "at": "2026-11-29T18:04:50.875Z",
+      "by": "rolan",
+      "text": "Automated in tests/ui/checkout-SD-T-303.spec.ts. Branch test/SD-103-checkout-batch (commit 4d0f9d8). 1/1 passing. PR: https://github.com/RolanV/agentic-qa-playwright-framework/pull/5"
+    }
+  ],
   "history": [
     {
       "at": "2026-11-29T17:40:27.028Z",
@@ -11,6 +17,13 @@
       "from": "TO DO",
       "to": "IN PROGRESS",
       "note": "Automation started"
+    },
+    {
+      "at": "2026-11-29T18:04:51.749Z",
+      "by": "rolan",
+      "from": "IN PROGRESS",
+      "to": "DONE",
+      "note": "PR opened"
     }
   ]
 }
