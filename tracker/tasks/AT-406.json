@@ -2,8 +2,14 @@
   "id": "AT-406",
   "testId": "SD-T-406",
   "summary": "Automate SD-T-406",
-  "status": "IN PROGRESS",
-  "comments": [],
+  "status": "DONE",
+  "comments": [
+    {
+      "at": "2026-11-29T19:26:28.365Z",
+      "by": "rolan",
+      "text": "Automated in tests/ui/sorting-SD-T-406.spec.ts (no-reload marker set once, read-only afterwards; extra main-frame navigation check). Branch test/SD-104-sorting-rest-batch (commit 1ac4c08). 1/1 passing. PR: https://github.com/RolanV/agentic-qa-playwright-framework/pull/7"
+    }
+  ],
   "history": [
     {
       "at": "2026-11-29T18:28:13.038Z",
@@ -17,6 +23,13 @@
       "from": "TO DO",
       "to": "IN PROGRESS",
       "note": "Automation started"
+    },
+    {
+      "at": "2026-11-29T19:26:28.958Z",
+      "by": "rolan",
+      "from": "IN PROGRESS",
+      "to": "DONE",
+      "note": "PR opened"
     }
   ]
 }

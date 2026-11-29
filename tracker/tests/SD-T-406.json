@@ -2,7 +2,7 @@
   "id": "SD-T-406",
   "story": "SD-104",
   "title": "[UI][Sorting] Changing the sort does not reload the page",
-  "status": "Automation In Progress",
+  "status": "Automation",
   "priority": "Medium",
   "labels": [
     "ui",
@@ -42,7 +42,9 @@
     }
   ],
   "gherkin": "Given I am on the Products page and have set a page marker\nWhen I select each of the four sort options in turn\nThen the list is re-ordered every time\nAnd the URL is unchanged\nAnd the marker is still set, proving the page was never reloaded",
-  "automation": null,
+  "automation": {
+    "spec": "tests/ui/sorting-SD-T-406.spec.ts"
+  },
   "signoffs": [
     {
       "role": "Primary QA",
@@ -96,6 +98,13 @@
       "from": "Manual",
       "to": "Automation In Progress",
       "note": "Automation started"
+    },
+    {
+      "at": "2026-11-29T19:26:29.549Z",
+      "by": "rolan",
+      "from": "Automation In Progress",
+      "to": "Automation",
+      "note": "Spec promoted; PR open"
     }
   ]
 }

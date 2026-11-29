@@ -2,7 +2,7 @@
   "id": "SD-T-403",
   "story": "SD-104",
   "title": "[UI][Sorting] Name sort options order all six products in both directions",
-  "status": "Automation In Progress",
+  "status": "Automation",
   "priority": "Medium",
   "labels": [
     "ui",
@@ -22,7 +22,9 @@
     }
   ],
   "gherkin": "Given I am on the Products page with the default order\nWhen I select \"Name (Z to A)\"\nThen the six products are listed in reverse alphabetical order\nWhen I select \"Name (A to Z)\"\nThen the original alphabetical order is restored",
-  "automation": null,
+  "automation": {
+    "spec": "tests/ui/sorting-SD-T-403.spec.ts"
+  },
   "signoffs": [
     {
       "role": "Primary QA",
@@ -71,6 +73,13 @@
       "from": "Manual",
       "to": "Automation In Progress",
       "note": "Automation started"
+    },
+    {
+      "at": "2026-11-29T19:26:20.372Z",
+      "by": "rolan",
+      "from": "Automation In Progress",
+      "to": "Automation",
+      "note": "Spec promoted; PR open"
     }
   ]
 }
