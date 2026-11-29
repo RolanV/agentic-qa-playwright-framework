@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "action": "Add \"Sauce Labs Backpack\" and \"Sauce Labs Onesie\" to the cart",
+      "expected": "The cart badge shows 2; both products show a \"Remove\" button"
+    },
+    {
+      "action": "Select \"Name (Z to A)\"",
+      "expected": "The dropdown shows \"Name (Z to A)\" and Test.allTheThings() T-Shirt (Red) is listed first (the sort was applied); the cart badge still shows 2; \"Remove\" is shown only on Sauce Labs Backpack and Sauce Labs Onesie; the other four products show \"Add to cart\""
+    },
+    {
+      "action": "Select \"Price (low to high)\"",
+      "expected": "The dropdown shows \"Price (low to high)\" and Sauce Labs Onesie is listed first (the sort was applied); the cart badge still shows 2; \"Remove\" is shown only on Sauce Labs Backpack and Sauce Labs Onesie; the other four products show \"Add to cart\""
+    },
+    {
+      "action": "Select \"Price (high to low)\"",
+      "expected": "The dropdown shows \"Price (high to low)\" and Sauce Labs Fleece Jacket is listed first (the sort was applied); the cart badge still shows 2; \"Remove\" is shown only on Sauce Labs Backpack and Sauce Labs Onesie; the other four products show \"Add to cart\""
+    },
+    {
+      "action": "Open the cart",
+      "expected": "The cart lists exactly Sauce Labs Backpack ($29.99) and Sauce Labs Onesie ($7.99), quantity 1 each, and the badge shows 2"
+    }
+  ]
+}

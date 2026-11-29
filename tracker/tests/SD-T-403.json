@@ -2,7 +2,7 @@
   "id": "SD-T-403",
   "story": "SD-104",
   "title": "[UI][Sorting] Name sort options order all six products in both directions",
-  "status": "Review Needed for Manual Test",
+  "status": "Automation In Progress",
   "priority": "Medium",
   "labels": [
     "ui",
@@ -23,7 +23,23 @@
   ],
   "gherkin": "Given I am on the Products page with the default order\nWhen I select \"Name (Z to A)\"\nThen the six products are listed in reverse alphabetical order\nWhen I select \"Name (A to Z)\"\nThen the original alphabetical order is restored",
   "automation": null,
-  "signoffs": [],
+  "signoffs": [
+    {
+      "role": "Primary QA",
+      "by": "rolan",
+      "at": "2026-11-29T18:25:22.341Z"
+    },
+    {
+      "role": "Developer",
+      "by": "dev",
+      "at": "2026-11-29T18:25:34.423Z"
+    },
+    {
+      "role": "Second QA",
+      "by": "peer",
+      "at": "2026-11-29T18:25:35.045Z"
+    }
+  ],
   "history": [
     {
       "at": "2026-11-26T23:09:47.250Z",
@@ -42,6 +58,19 @@
       "at": "2026-11-26T23:32:15.226Z",
       "by": "rolan",
       "note": "Edited: title, precondition, steps, gherkin, dataset (2 sign-off(s) reset) - Review feedback applied"
+    },
+    {
+      "at": "2026-11-29T18:25:35.642Z",
+      "by": "rolanvataev",
+      "from": "Review Needed for Manual Test",
+      "to": "Manual"
+    },
+    {
+      "at": "2026-11-29T18:28:52.338Z",
+      "by": "rolan",
+      "from": "Manual",
+      "to": "Automation In Progress",
+      "note": "Automation started"
     }
   ]
 }

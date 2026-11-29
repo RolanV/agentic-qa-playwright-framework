@@ -1,0 +1,22 @@
+{
+  "id": "AT-407",
+  "testId": "SD-T-407",
+  "summary": "Automate SD-T-407",
+  "status": "IN PROGRESS",
+  "comments": [],
+  "history": [
+    {
+      "at": "2026-11-29T18:28:13.711Z",
+      "by": "rolan",
+      "to": "TO DO",
+      "note": "Created for SD-T-407"
+    },
+    {
+      "at": "2026-11-29T18:41:06.456Z",
+      "by": "rolan",
+      "from": "TO DO",
+      "to": "IN PROGRESS",
+      "note": "Automation started"
+    }
+  ]
+}

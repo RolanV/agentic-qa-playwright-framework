@@ -1,0 +1,32 @@
+{
+  "steps": [
+    {
+      "action": "Note the current page URL",
+      "expected": "The URL ends with /inventory.html (note it down for step 4)"
+    },
+    {
+      "action": "In the DevTools console, type (do not paste; browsers may warn on paste): window.__sortMarker = 1",
+      "expected": "The console prints 1. This marker disappears if the page reloads, so it is the proof of no reload (the URL alone is not, because a reload keeps the same URL)"
+    },
+    {
+      "action": "Select \"Price (high to low)\"",
+      "expected": "The list is re-ordered with Sauce Labs Fleece Jacket first, with no further action"
+    },
+    {
+      "action": "Read the URL, then run window.__sortMarker in the console",
+      "expected": "The URL is the same one noted in step 1 and the console prints 1 (the page was not reloaded)"
+    },
+    {
+      "action": "Select \"Name (Z to A)\", then run window.__sortMarker in the console",
+      "expected": "Test.allTheThings() T-Shirt (Red) is listed first (the list was re-ordered) and the console prints 1"
+    },
+    {
+      "action": "Select \"Price (low to high)\", then run window.__sortMarker in the console",
+      "expected": "Sauce Labs Onesie is listed first (the list was re-ordered) and the console prints 1"
+    },
+    {
+      "action": "Select \"Name (A to Z)\", then run window.__sortMarker in the console",
+      "expected": "Sauce Labs Backpack is listed first (the list was re-ordered) and the console prints 1 after all four options were used, so the page was never reloaded"
+    }
+  ]
+}

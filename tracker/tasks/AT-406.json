@@ -1,0 +1,22 @@
+{
+  "id": "AT-406",
+  "testId": "SD-T-406",
+  "summary": "Automate SD-T-406",
+  "status": "IN PROGRESS",
+  "comments": [],
+  "history": [
+    {
+      "at": "2026-11-29T18:28:13.038Z",
+      "by": "rolan",
+      "to": "TO DO",
+      "note": "Created for SD-T-406"
+    },
+    {
+      "at": "2026-11-29T19:08:23.124Z",
+      "by": "rolan",
+      "from": "TO DO",
+      "to": "IN PROGRESS",
+      "note": "Automation started"
+    }
+  ]
+}

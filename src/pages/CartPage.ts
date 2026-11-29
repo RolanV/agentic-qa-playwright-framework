@@ -23,6 +23,11 @@ export class CartPage extends BasePage {
     });
   }
 
+  /** Quantity cell (`data-test="item-quantity"`, text e.g. "1") of the cart line for one product. */
+  itemQuantity(name: string): Locator {
+    return this.item(name).getByTestId('item-quantity');
+  }
+
   async remove(name: string): Promise<void> {
     await this.item(name).getByRole('button', { name: 'Remove' }).click();
   }
