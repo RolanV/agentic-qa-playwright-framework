@@ -2,7 +2,7 @@
   "id": "SD-T-406",
   "story": "SD-104",
   "title": "[UI][Sorting] Changing the sort does not reload the page",
-  "status": "Review Needed for Manual Test",
+  "status": "Automation",
   "priority": "Medium",
   "labels": [
     "ui",
@@ -14,10 +14,10 @@
   "steps": [
     {
       "action": "Note the current page URL",
-      "expected": "The URL is the Products page URL"
+      "expected": "The URL ends with /inventory.html (note it down for step 4)"
     },
     {
-      "action": "In the DevTools console run: window.__sortMarker = 1",
+      "action": "In the DevTools console, type (do not paste; browsers may warn on paste): window.__sortMarker = 1",
       "expected": "The console prints 1. This marker disappears if the page reloads, so it is the proof of no reload (the URL alone is not, because a reload keeps the same URL)"
     },
     {
@@ -26,24 +26,42 @@
     },
     {
       "action": "Read the URL, then run window.__sortMarker in the console",
-      "expected": "The URL is unchanged and the console prints 1 (the page was not reloaded)"
+      "expected": "The URL is the same one noted in step 1 and the console prints 1 (the page was not reloaded)"
     },
     {
       "action": "Select \"Name (Z to A)\", then run window.__sortMarker in the console",
-      "expected": "The console prints 1"
+      "expected": "Test.allTheThings() T-Shirt (Red) is listed first (the list was re-ordered) and the console prints 1"
     },
     {
       "action": "Select \"Price (low to high)\", then run window.__sortMarker in the console",
-      "expected": "The console prints 1"
+      "expected": "Sauce Labs Onesie is listed first (the list was re-ordered) and the console prints 1"
     },
     {
       "action": "Select \"Name (A to Z)\", then run window.__sortMarker in the console",
-      "expected": "The console prints 1 after all four options were used"
+      "expected": "Sauce Labs Backpack is listed first (the list was re-ordered) and the console prints 1 after all four options were used, so the page was never reloaded"
     }
   ],
   "gherkin": "Given I am on the Products page and have set a page marker\nWhen I select each of the four sort options in turn\nThen the list is re-ordered every time\nAnd the URL is unchanged\nAnd the marker is still set, proving the page was never reloaded",
-  "automation": null,
-  "signoffs": [],
+  "automation": {
+    "spec": "tests/ui/sorting-SD-T-406.spec.ts"
+  },
+  "signoffs": [
+    {
+      "role": "Primary QA",
+      "by": "rolan",
+      "at": "2026-11-29T18:27:13.778Z"
+    },
+    {
+      "role": "Developer",
+      "by": "dev",
+      "at": "2026-11-29T18:27:14.590Z"
+    },
+    {
+      "role": "Second QA",
+      "by": "peer",
+      "at": "2026-11-29T18:27:15.702Z"
+    }
+  ],
   "history": [
     {
       "at": "2026-11-26T23:09:47.252Z",
@@ -62,6 +80,31 @@
       "at": "2026-11-26T23:32:15.978Z",
       "by": "rolan",
       "note": "Edited: title, precondition, steps, gherkin (1 sign-off(s) reset) - Review feedback applied"
+    },
+    {
+      "at": "2026-11-29T18:24:01.631Z",
+      "by": "rolan",
+      "note": "Edited: steps - Re-review must-fix: assert first product per sort option; concrete URL"
+    },
+    {
+      "at": "2026-11-29T18:27:16.797Z",
+      "by": "rolanvataev",
+      "from": "Review Needed for Manual Test",
+      "to": "Manual"
+    },
+    {
+      "at": "2026-11-29T19:08:23.907Z",
+      "by": "rolan",
+      "from": "Manual",
+      "to": "Automation In Progress",
+      "note": "Automation started"
+    },
+    {
+      "at": "2026-11-29T19:26:29.549Z",
+      "by": "rolan",
+      "from": "Automation In Progress",
+      "to": "Automation",
+      "note": "Spec promoted; PR open"
     }
   ]
 }

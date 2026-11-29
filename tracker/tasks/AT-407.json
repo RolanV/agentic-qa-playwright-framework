@@ -1,0 +1,35 @@
+{
+  "id": "AT-407",
+  "testId": "SD-T-407",
+  "summary": "Automate SD-T-407",
+  "status": "DONE",
+  "comments": [
+    {
+      "at": "2026-11-29T19:26:36.274Z",
+      "by": "rolan",
+      "text": "Automated in tests/ui/sorting-SD-T-407.spec.ts (adds CartPage.itemQuantity). Branch test/SD-104-sorting-rest-batch (commit 1ac4c08). 1/1 passing. PR: https://github.com/RolanV/agentic-qa-playwright-framework/pull/7"
+    }
+  ],
+  "history": [
+    {
+      "at": "2026-11-29T18:28:13.711Z",
+      "by": "rolan",
+      "to": "TO DO",
+      "note": "Created for SD-T-407"
+    },
+    {
+      "at": "2026-11-29T18:41:06.456Z",
+      "by": "rolan",
+      "from": "TO DO",
+      "to": "IN PROGRESS",
+      "note": "Automation started"
+    },
+    {
+      "at": "2026-11-29T19:26:36.864Z",
+      "by": "rolan",
+      "from": "IN PROGRESS",
+      "to": "DONE",
+      "note": "PR opened"
+    }
+  ]
+}

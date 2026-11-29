@@ -2,7 +2,7 @@
   "id": "SD-T-407",
   "story": "SD-104",
   "title": "[UI][Sorting] Changing the sort does not change the cart contents",
-  "status": "Review Needed for Manual Test",
+  "status": "Automation",
   "priority": "Medium",
   "labels": [
     "ui",
@@ -19,15 +19,15 @@
     },
     {
       "action": "Select \"Name (Z to A)\"",
-      "expected": "The cart badge still shows 2; \"Remove\" is shown only on Sauce Labs Backpack and Sauce Labs Onesie; the other four products show \"Add to cart\""
+      "expected": "The dropdown shows \"Name (Z to A)\" and Test.allTheThings() T-Shirt (Red) is listed first (the sort was applied); the cart badge still shows 2; \"Remove\" is shown only on Sauce Labs Backpack and Sauce Labs Onesie; the other four products show \"Add to cart\""
     },
     {
       "action": "Select \"Price (low to high)\"",
-      "expected": "The cart badge still shows 2; \"Remove\" is shown only on Sauce Labs Backpack and Sauce Labs Onesie; the other four products show \"Add to cart\""
+      "expected": "The dropdown shows \"Price (low to high)\" and Sauce Labs Onesie is listed first (the sort was applied); the cart badge still shows 2; \"Remove\" is shown only on Sauce Labs Backpack and Sauce Labs Onesie; the other four products show \"Add to cart\""
     },
     {
       "action": "Select \"Price (high to low)\"",
-      "expected": "The cart badge still shows 2; \"Remove\" is shown only on Sauce Labs Backpack and Sauce Labs Onesie; the other four products show \"Add to cart\""
+      "expected": "The dropdown shows \"Price (high to low)\" and Sauce Labs Fleece Jacket is listed first (the sort was applied); the cart badge still shows 2; \"Remove\" is shown only on Sauce Labs Backpack and Sauce Labs Onesie; the other four products show \"Add to cart\""
     },
     {
       "action": "Open the cart",
@@ -35,8 +35,26 @@
     }
   ],
   "gherkin": "Given my cart holds \"Sauce Labs Backpack\" and \"Sauce Labs Onesie\"\nWhen I change the sort through \"Name (Z to A)\", \"Price (low to high)\" and \"Price (high to low)\"\nThen the cart badge always shows 2\nAnd only those two products show \"Remove\"\nAnd the cart page lists the same two products with the same prices",
-  "automation": null,
-  "signoffs": [],
+  "automation": {
+    "spec": "tests/ui/sorting-SD-T-407.spec.ts"
+  },
+  "signoffs": [
+    {
+      "role": "Primary QA",
+      "by": "rolan",
+      "at": "2026-11-29T18:27:29.695Z"
+    },
+    {
+      "role": "Developer",
+      "by": "dev",
+      "at": "2026-11-29T18:27:30.522Z"
+    },
+    {
+      "role": "Second QA",
+      "by": "peer",
+      "at": "2026-11-29T18:27:31.739Z"
+    }
+  ],
   "history": [
     {
       "at": "2026-11-26T23:09:47.252Z",
@@ -55,6 +73,31 @@
       "at": "2026-11-26T23:32:16.704Z",
       "by": "rolan",
       "note": "Edited: title, precondition, steps, gherkin, dataset - Review feedback applied"
+    },
+    {
+      "at": "2026-11-29T18:24:02.251Z",
+      "by": "rolan",
+      "note": "Edited: steps - Re-review must-fix: confirm each sort was applied (dropdown value and first product)"
+    },
+    {
+      "at": "2026-11-29T18:27:32.620Z",
+      "by": "rolanvataev",
+      "from": "Review Needed for Manual Test",
+      "to": "Manual"
+    },
+    {
+      "at": "2026-11-29T18:41:07.236Z",
+      "by": "rolan",
+      "from": "Manual",
+      "to": "Automation In Progress",
+      "note": "Automation started"
+    },
+    {
+      "at": "2026-11-29T19:26:37.522Z",
+      "by": "rolan",
+      "from": "Automation In Progress",
+      "to": "Automation",
+      "note": "Spec promoted; PR open"
     }
   ]
 }
