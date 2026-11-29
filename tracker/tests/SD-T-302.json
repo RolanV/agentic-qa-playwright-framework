@@ -2,7 +2,7 @@
   "id": "SD-T-302",
   "story": "SD-103",
   "title": "[UI][Checkout] Each required information field is validated",
-  "status": "Automation In Progress",
+  "status": "Automation",
   "priority": "High",
   "labels": [
     "ui",
@@ -41,7 +41,9 @@
       "error": "Error: Postal Code is required"
     }
   ],
-  "automation": null,
+  "automation": {
+    "spec": "tests/ui/checkout-SD-T-302.spec.ts"
+  },
   "signoffs": [
     {
       "role": "Primary QA",
@@ -85,6 +87,13 @@
       "from": "Manual",
       "to": "Automation In Progress",
       "note": "Automation started"
+    },
+    {
+      "at": "2026-11-29T18:04:19.732Z",
+      "by": "rolan",
+      "from": "Automation In Progress",
+      "to": "Automation",
+      "note": "Spec promoted; PR open"
     }
   ]
 }
