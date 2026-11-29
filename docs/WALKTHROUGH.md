@@ -7,6 +7,12 @@ learned**. Commands starting with `!` are typed *inside* Claude Code (the `!` ru
 > so it loads `CLAUDE.md`, the agents, skills, hooks and `.mcp.json`. Approve the `playwright` MCP server
 > when asked. Check with `/agents` (6 agents) and `/mcp` (playwright connected).
 
+> **Heads-up: every test in the tracker is now automated.** The labs below were written for the repo's *starting
+> state*, when SD-T-301 to 303 were signed off but not yet automated, and they use those IDs as examples. To
+> practise Labs 4 to 10 today, add a new story first: see [Practise from scratch](../README.md#practise-from-scratch)
+> in the README, then use your new test IDs wherever a lab says `SD-T-301`. The section
+> "A real run" and "After SD-T-404" near the end show what happened when the labs were done for real.
+
 ---
 
 ## Lab 1 · Run the framework without any AI (10 min)
@@ -196,6 +202,19 @@ This is the sequence the author actually followed. Use it as a model for your ow
 Mistakes worth remembering (each one was caught by a check, not by luck): a unit test that depended on live
 tracker data, a checklist box ticked before the check was run, a PR opened with an empty description after a
 failed command in a chain, and a promotion gate that claimed to lint but didn't.
+
+## After SD-T-404: three more batches (what each one taught)
+
+| PR | What was automated | What it taught |
+|---|---|---|
+| #2 | the promotion gate | The fidelity report claimed lint would be checked at promotion; reading the script showed it wasn't. ESLint was added to `promote-test`, with a unit test that proves it refuses a spec that breaks a lint rule |
+| #3 | SD-T-401, 402, 405 (sorting) | Related tests go through Review, PR and Close-out as **one batch**. The shared tracker record had to ship with the spec, or CI's `validate` would fail on a clean checkout |
+| #5, #6 | SD-T-301, 302, 303 (checkout) | The first self-review returned `CHANGES REQUIRED` for two things that would have failed CI (a unit test that depended on live tracker data, and an unformatted spec). `/fix-review` fixed them and the second review passed. The PR was then merged before the close-out commit had been pushed, which orphaned it; recovery PR #6 cherry-picked it. **Push before you merge.** Also: a data-driven test (302), and a totals test that computes the expected values in integer cents **and** pins the tracker literals (303) so an app and a test that drift together still fail |
+| #7 | SD-T-403, 406, 407 (sorting) | The reworked manual tests were **re-reviewed** and two real weaknesses were found before sign-off: 406 never asserted the list re-ordered after three of its sorts, and 407's three sort steps did not prove the sort had been applied. Both were fixed with the tracker `update` command. SD-T-406 (no page reload) sets a marker exactly once and only ever reads it afterwards; mutation runs showed it fails when the page reloads even though the URL check still passes |
+
+Two blind spots of the promotion gate were found along the way, both because the sandbox `tests/.temp/` is invisible
+to tools that respect `.gitignore` or skip dot-folders: Prettier silently skips it, and `npm run typecheck` does not
+include it. Both are tracked as follow-ups in the README.
 
 ---
 
