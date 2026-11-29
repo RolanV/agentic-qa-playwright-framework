@@ -2,6 +2,7 @@
   "id": "SD-T-302",
   "story": "SD-103",
   "title": "[UI][Checkout] Each required information field is validated",
+  "status": "Automation In Progress",
   "priority": "High",
   "labels": [
     "ui",
@@ -10,7 +11,6 @@
     "negative"
   ],
   "precondition": "Standard user has 1 product in the cart and is on \"Checkout: Your Information\".",
-  "gherkin": "Given I am on the checkout information form\nWhen I leave <field> empty and click Continue\nThen I see <error>\nAnd I stay on the information form",
   "steps": [
     {
       "action": "Fill every field except {{field}}",
@@ -26,6 +26,7 @@
       "expected": "User stays on \"Checkout: Your Information\""
     }
   ],
+  "gherkin": "Given I am on the checkout information form\nWhen I leave <field> empty and click Continue\nThen I see <error>\nAnd I stay on the information form",
   "dataset": [
     {
       "field": "First Name",
@@ -40,7 +41,6 @@
       "error": "Error: Postal Code is required"
     }
   ],
-  "status": "Manual",
   "automation": null,
   "signoffs": [
     {
@@ -78,6 +78,13 @@
       "from": "Review Needed for Manual Test",
       "to": "Manual",
       "note": "3/3 sign-offs"
+    },
+    {
+      "at": "2026-11-29T17:26:13.001Z",
+      "by": "rolan",
+      "from": "Manual",
+      "to": "Automation In Progress",
+      "note": "Automation started"
     }
   ]
 }

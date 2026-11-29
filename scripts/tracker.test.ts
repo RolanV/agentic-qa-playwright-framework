@@ -30,6 +30,20 @@ before(() => {
   for (const f of readdirSync(join(dir, 'tasks'))) {
     if (/^AT-4\d\d\.json$/.test(f)) rmSync(join(dir, 'tasks', f)); // their tests were just removed
   }
+  // Reset the checkout fixtures to their SEEDED state. Tests below treat SD-T-301..303 as signed off
+  // ("Manual") and AT-301..303 as "TO DO", but the real tracker moves them as the automation work
+  // progresses (in progress, then done), which used to break the task-board test.
+  for (const n of [301, 302, 303]) {
+    const testFile = join(dir, 'tests', `SD-T-${n}.json`);
+    const testRecord = JSON.parse(readFileSync(testFile, 'utf8'));
+    writeFileSync(testFile, JSON.stringify({ ...testRecord, status: 'Manual', automation: null }, null, 2));
+    const taskFile = join(dir, 'tasks', `AT-${n}.json`);
+    const taskRecord = JSON.parse(readFileSync(taskFile, 'utf8'));
+    writeFileSync(
+      taskFile,
+      JSON.stringify({ ...taskRecord, status: 'TO DO', comments: [], history: [] }, null, 2),
+    );
+  }
 });
 after(() => rmSync(dir, { recursive: true, force: true }));
 

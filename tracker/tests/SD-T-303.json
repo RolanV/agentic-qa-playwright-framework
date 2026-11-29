@@ -2,6 +2,7 @@
   "id": "SD-T-303",
   "story": "SD-103",
   "title": "[UI][Checkout] Overview totals are calculated correctly",
+  "status": "Automation In Progress",
   "priority": "High",
   "labels": [
     "ui",
@@ -10,7 +11,6 @@
     "calculation"
   ],
   "precondition": "Standard user is logged in on the Products page with an empty cart.",
-  "gherkin": "Given my cart holds \"Sauce Labs Backpack\" ($29.99) and \"Sauce Labs Fleece Jacket\" ($49.99)\nWhen I reach the checkout overview\nThen Item total is $79.98, Tax is $6.40 and Total is $86.38",
   "steps": [
     {
       "action": "Add \"Sauce Labs Backpack\" and \"Sauce Labs Fleece Jacket\" to the cart",
@@ -33,7 +33,7 @@
       "expected": "Total equals Item total + Tax: $86.38"
     }
   ],
-  "status": "Manual",
+  "gherkin": "Given my cart holds \"Sauce Labs Backpack\" ($29.99) and \"Sauce Labs Fleece Jacket\" ($49.99)\nWhen I reach the checkout overview\nThen Item total is $79.98, Tax is $6.40 and Total is $86.38",
   "automation": null,
   "signoffs": [
     {
@@ -71,6 +71,13 @@
       "from": "Review Needed for Manual Test",
       "to": "Manual",
       "note": "3/3 sign-offs"
+    },
+    {
+      "at": "2026-11-29T17:40:27.787Z",
+      "by": "rolan",
+      "from": "Manual",
+      "to": "Automation In Progress",
+      "note": "Automation started"
     }
   ]
 }

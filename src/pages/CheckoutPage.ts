@@ -46,6 +46,23 @@ export class CheckoutPage extends BasePage {
     this.backHomeButton = page.getByTestId('back-to-products');
   }
 
+  /** Scope to one overview line by its visible product name (same pattern as CartPage/InventoryPage). */
+  overviewItem(name: string): Locator {
+    return this.overviewItems.filter({
+      has: this.page.getByTestId('inventory-item-name').getByText(name, { exact: true }),
+    });
+  }
+
+  /** The information-form input that holds the given CheckoutInfo value (e.g. 'postalCode'). */
+  field(key: keyof CheckoutInfo): Locator {
+    const inputs: Record<keyof CheckoutInfo, Locator> = {
+      firstName: this.firstName,
+      lastName: this.lastName,
+      postalCode: this.postalCode,
+    };
+    return inputs[key];
+  }
+
   async fillInformation(info: Partial<CheckoutInfo>): Promise<void> {
     if (info.firstName !== undefined) await this.firstName.fill(info.firstName);
     if (info.lastName !== undefined) await this.lastName.fill(info.lastName);

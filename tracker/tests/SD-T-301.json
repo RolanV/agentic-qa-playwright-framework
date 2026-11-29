@@ -2,6 +2,7 @@
   "id": "SD-T-301",
   "story": "SD-103",
   "title": "[UI][Checkout] Standard user completes a purchase of two products",
+  "status": "Automation In Progress",
   "priority": "Critical",
   "labels": [
     "ui",
@@ -10,7 +11,6 @@
     "positive"
   ],
   "precondition": "Standard user is logged in on the Products page with an empty cart.",
-  "gherkin": "Given I am logged in with an empty cart\nWhen I buy \"Sauce Labs Backpack\" and \"Sauce Labs Bike Light\" with valid details\nThen I see \"Thank you for your order!\"\nAnd the cart is empty",
   "steps": [
     {
       "action": "Add \"Sauce Labs Backpack\" and \"Sauce Labs Bike Light\" to the cart",
@@ -34,7 +34,7 @@
       "expected": "Cart badge is no longer shown"
     }
   ],
-  "status": "Manual",
+  "gherkin": "Given I am logged in with an empty cart\nWhen I buy \"Sauce Labs Backpack\" and \"Sauce Labs Bike Light\" with valid details\nThen I see \"Thank you for your order!\"\nAnd the cart is empty",
   "automation": null,
   "signoffs": [
     {
@@ -72,6 +72,13 @@
       "from": "Review Needed for Manual Test",
       "to": "Manual",
       "note": "3/3 sign-offs"
+    },
+    {
+      "at": "2026-11-29T17:15:41.577Z",
+      "by": "rolan",
+      "from": "Manual",
+      "to": "Automation In Progress",
+      "note": "Automation started"
     }
   ]
 }
